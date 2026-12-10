@@ -69,10 +69,13 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,ico,png,svg,mp3,woff,woff2}'],
         globIgnores: [
           'assets/images/player_adventurer.png',
+          'assets/images/player_aurora.png',
+          'assets/images/player_ranger.png',
           'assets/images/enemy_ember_sentinel.png',
           'assets/images/enemy_gale_bat.png',
+          'assets/images/enemy_hex_witch.png',
         ],
-        maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
+        maximumFileSizeToCacheInBytes: 50 * 1024 * 1024,
         runtimeCaching: [
           {
             urlPattern: ({url}) => url.pathname.startsWith('/assets/'),
