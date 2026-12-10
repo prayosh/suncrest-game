@@ -23,6 +23,7 @@ import {
   STORAGE_KEYS,
   THEME,
 } from './constants';
+import {OfflineIndicator, PWAInstallButton} from './PWAInstallButton';
 import {
   SpriteActionConfig,
   SpriteAnimationState,
@@ -719,7 +720,9 @@ function createSimulation(
 
 export default function App() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const stepperRef = useRef<ReturnType<typeof createFixedStepper>>();
+  const stepperRef = useRef<ReturnType<typeof createFixedStepper> | undefined>(
+    undefined,
+  );
   const playerRenderersRef = useRef<Record<CharacterId, SpriteRenderer> | null>(
     null,
   );
@@ -3928,7 +3931,12 @@ export default function App() {
       {/* Loading Splash */}
       {!assetsReady && (
         <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#1F1814] text-[#FFF8EB] gap-3">
-          <Sparkles size={34} className="text-amber-400 animate-pulse" />
+          <img
+            src="/logo-emblem.png"
+            alt="Suncrest Stride"
+            referrerPolicy="no-referrer"
+            className="w-20 h-20 rounded-full border-2 border-amber-300 shadow-lg animate-pulse object-cover"
+          />
           <div
             className="text-xl font-bold tracking-wide text-amber-300"
             style={{fontFamily: THEME.fonts.display}}>
@@ -4121,16 +4129,25 @@ export default function App() {
         !isPortrait && (
           <MenuOverlay tone="neutral" zIndex={40}>
             <div className="w-full max-w-md max-h-[calc(100dvh-16px)] overflow-y-auto flex flex-col items-center bg-[#231A15] border-2 border-[#D9935B] rounded-2xl p-5 [@media(max-height:450px)]:p-3 gap-3 [@media(max-height:450px)]:gap-1.5 shadow-2xl">
-              <div className="[@media(max-height:450px)]:hidden flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-extrabold tracking-wider uppercase">
-                <Sparkles size={14} />
-                <span>Endless Sunlit Platformer</span>
+              <div className="flex items-center gap-2.5 [@media(max-height:450px)]:gap-2">
+                <img
+                  src="/logo-emblem.png"
+                  alt="Suncrest Stride logo"
+                  referrerPolicy="no-referrer"
+                  className="w-14 h-14 [@media(max-height:450px)]:w-10 [@media(max-height:450px)]:h-10 rounded-full border-2 border-amber-300 shadow-md shrink-0 object-cover"
+                />
+                <div className="flex flex-col items-start">
+                  <div className="[@media(max-height:450px)]:hidden flex items-center gap-1.5 px-2.5 py-0.5 mb-0.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold tracking-wider uppercase">
+                    <Sparkles size={11} />
+                    <span>Endless Sunlit Platformer</span>
+                  </div>
+                  <h1
+                    className="text-2xl sm:text-3xl [@media(max-height:450px)]:text-xl leading-tight font-black tracking-wide bg-gradient-to-b from-amber-200 via-amber-400 to-orange-400 bg-clip-text text-transparent drop-shadow"
+                    style={{fontFamily: THEME.fonts.display}}>
+                    SUNCREST STRIDE
+                  </h1>
+                </div>
               </div>
-
-              <h1
-                className="text-3xl sm:text-4xl [@media(max-height:450px)]:text-2xl leading-tight font-black text-center tracking-wide bg-gradient-to-b from-amber-200 via-amber-400 to-orange-400 bg-clip-text text-transparent drop-shadow"
-                style={{fontFamily: THEME.fonts.display}}>
-                SUNCREST STRIDE
-              </h1>
 
               <p className="[@media(max-height:450px)]:hidden text-xs sm:text-sm text-[#E8D5BA] text-center line-clamp-2 leading-snug">
                 Leap shifting ruins, stomp foes, and fire pistol bullets across
@@ -4199,6 +4216,8 @@ export default function App() {
                   <span>How to Play</span>
                 </button>
               </div>
+
+              <PWAInstallButton />
             </div>
           </MenuOverlay>
         )}
@@ -4283,6 +4302,8 @@ export default function App() {
                   <span>How to Play</span>
                 </button>
               </div>
+
+              <PWAInstallButton />
 
               <button
                 ref={settingsDoneBtnRef}
@@ -4637,6 +4658,8 @@ export default function App() {
           </div>
         </div>
       )}
+
+      <OfflineIndicator />
     </div>
   );
 }

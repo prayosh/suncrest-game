@@ -16,7 +16,9 @@
     "resolveJsonModule": true,            /* Allow direct importing of .json configs */
     "isolatedModules": true,              /* Enforce file isolation required by esbuild */
     "noEmit": true,                       /* dry-run type check, do not write files to disk */
-    "jsx": "react-jsx"                    /* Enable modern React JSX transform */
+    "jsx": "react-jsx",                   /* Enable modern React JSX transform */
+    "types": ["vite/client", "vite-plugin-pwa/client", "node"]
   },
-  "include": ["**/*.ts", "**/*.tsx"]
+  "include": ["**/*.ts", "**/*.tsx"],
+  "exclude": ["node_modules", "dist", "agent_injected.d.ts"]
 }
