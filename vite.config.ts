@@ -79,7 +79,7 @@ export default defineConfig({
         runtimeCaching: [
           {
             urlPattern: ({url}) => url.pathname.startsWith('/assets/'),
-            handler: 'CacheFirst',
+            handler: 'StaleWhileRevalidate',
             options: {
               cacheName: 'suncrest-game-assets',
               expiration: {
